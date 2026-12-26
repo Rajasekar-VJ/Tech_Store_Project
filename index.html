@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechHub — Electronics, Gaming Gear & Minimalist Luxury</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-2: #F3EFEA;
+      --text: #18181B;
+      --muted: #6B655D;
+      --accent: #B45309;
+      --cta: #111827;
+      --border: #E5DFD7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      padding: 14px 24px;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px; }
+    .filters, .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .chip, .btn, input {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 13px;
+      font-size: 0.9rem;
+    }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; cursor: pointer; }
+    .btn { cursor: pointer; }
+    .btn.primary { background: var(--cta); border-color: var(--cta); color: #FFFFFF; }
+    .chip { cursor: pointer; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px;
+      padding: 26px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 2rem; font-weight: 700; }
+    .hero p { margin: 0; color: var(--muted); max-width: 720px; }
+    .stats {
+      font-size: 0.9rem; color: var(--muted);
+      background: var(--surface-2); padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .ai-bar { display: flex; gap: 10px; margin: 18px 0 22px; }
+    .ai-bar input { flex: 1; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .thumb-wrap {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+    .tag { font-size: 0.72rem; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
+    .card h3 { margin: 4px 0; font-size: 1rem; cursor: pointer; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .price { font-size: 1.05rem; font-weight: 700; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: 390px; max-width: 100vw; height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--border); z-index: 40;
+      display: flex; flex-direction: column; padding: 18px; gap: 12px;
+    }
+    .hidden { display: none; }
+    .drawer-head, .drawer-foot { display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg {
+      padding: 11px 13px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.9rem; line-height: 1.45;
+    }
+    .msg.user { background: #FFFBEB; border-color: #F59E0B; }
+    .ai-form { display: flex; gap: 8px; }
+    .ai-form input { flex: 1; }
+
+    .progress-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; }
+    .progress-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(24, 24, 27, 0.55);
+      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 520px; width: 100%; overflow: hidden;
+    }
+    .modal-card img { width: 100%; height: 240px; object-fit: cover; background: var(--surface-2); }
+    .modal-content { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TechHub</div>
+    <nav class="filters" id="categoryFilters">
+      <button class="chip active" data-category="All">All</button>
+      <button class="chip" data-category="Electronics & Gadgets">Electronics &amp; Gadgets</button>
+      <button class="chip" data-category="Gaming Gear">Gaming Gear</button>
+      <button class="chip" data-category="Minimalist Luxury">Minimalist Luxury</button>
+    </nav>
+    <div class="actions">
+      <input id="searchInput" type="search" placeholder="Search 72 products..." />
+      <button id="cartBtn" class="btn">Bag (<span id="cartCount">0</span>)</button>
+      <button id="aiToggleBtn" class="btn primary">AI Concierge</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>TechHub Editorial Store</h1>
+        <p>72 curated pieces across Electronics &amp; Gadgets, Gaming Gear, and Minimalist Luxury — paired with an AI concierge for catalog lookups and general knowledge.</p>
+      </div>
+      <div class="stats" id="catalogStats">Loading catalog...</div>
+    </section>
+
+    <section class="ai-bar">
+      <input id="quickAiInput" type="text" placeholder='Ask AI anything: "items under $150", "what is GaN", "explain Docker CI/CD"' />
+      <button id="quickAiBtn" class="btn primary">Ask</button>
+    </section>
+
+    <section id="productGrid" class="grid"></section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>Shopping Bag</h2>
+      <button id="closeCart" class="btn">✕</button>
+    </div>
+    <div class="progress-box">
+      <div id="shippingText">Add $200.00 for complimentary shipping</div>
+      <div class="progress-bar"><div id="shippingFill" class="progress-fill"></div></div>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <strong>Subtotal: $<span id="cartTotal">0.00</span></strong>
+      <button id="checkoutBtn" class="btn primary">Checkout</button>
+    </div>
+  </aside>
+
+  <aside id="aiDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>TechHub AI Concierge</h2>
+      <button id="closeAi" class="btn">✕</button>
+    </div>
+    <div id="aiMessages" class="drawer-body">
+      <div class="msg bot">Ask me about our 72 products, budgets, or general topics like OLED vs IPS, GaN chargers, polling rates, or Jenkins/Docker workflows.</div>
+    </div>
+    <form id="aiForm" class="ai-form">
+      <input id="aiInput" type="text" placeholder="Ask anything..." required />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <div id="quickModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <img id="modalImg" alt="" />
+      <div class="modal-content">
+        <div class="tag" id="modalCat"></div>
+        <h2 id="modalTitle" style="margin:0;"></h2>
+        <p id="modalDesc" style="margin:0;color:var(--muted);"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="modalPrice" style="font-size:1.2rem;"></strong>
+          <div style="display:flex;gap:8px;">
+            <button id="closeModal" class="btn">Close</button>
+            <button id="modalAddBtn" class="btn primary">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATALOG_SPECS = {
+      "Electronics & Gadgets": [
+        "GaN 140W Charger", "MagSafe Qi2 Power Bank", "ANC Studio Headphones", "E-Ink Smart Slate",
+        "Thunderbolt 4 Dock", "40Gbps NVMe Enclosure", "CRI 97 Desk Lamp", "16-in OLED Monitor",
+        "Air Quality Monitor", "CNC Magnetic Stand", "Multipoint ANC Buds", "UWB Item Tracker",
+        "Balanced DAC/Amp", "Wi-Fi 6 Travel Router", "Smart Surge Strip", "4K HDR Webcam",
+        "Dual UHS-II Reader", "Mini Sine UPS", "Room Climate Puck", "Cable Vault Kit",
+        "Dual-Mic Recorder", "28W Solar Panel", "USB4 Optical Cable", "Smart Desk Hub"
+      ],
+      "Gaming Gear": [
+        "8K Hall-Effect Mouse", "75% Gasket Keyboard", "Planar Wireless Headset", "Glass Esports Pad",
+        "Rapid-Trigger Keypad", "Pro Paddle Controller", "Monitor Light Bar", "Aviator Coil Cable",
+        "Direct-Drive Wheel", "Weighted Mouse Bungee", "XLR Broadcast Mic", "4K60 Capture Card",
+        "Gel Wrist Rest", "PBT Artisan Keycaps", "Magnetic Dock", "FPS Grip Caps",
+        "Low-Profile Boom Arm", "Audio Mixer Deck", "Sealed Cooling Pad", "Hard Travel Case",
+        "240Hz OLED Monitor", "Silent Tactile Pack", "Trigger Stop Mod", "Deskmat XL Pro"
+      ],
+      "Minimalist Luxury": [
+        "Titanium Field Watch", "Saddle Leather Folio", "Machined Brass Pen", "Cashmere Throw",
+        "Ceramic Pour-Over Set", "RFID Cardholder", "Travertine Tray", "Quartz Desk Block",
+        "Merino Cardigan", "Crystal Decanter", "Leather Desk Mat", "Anodized Bookends",
+        "Clay Incense Burner", "Waxed Weekender Bag", "Walnut Tamper 58mm", "Linen Lounge Robe",
+        "Stone Diffuser", "Zeiss Sunglasses", "Forged Shoe Horn", "Walnut Board",
+        "Suede Jewelry Roll", "Cedar Eau de Parfum", "Brass Key Valet", "Wool Slippers"
+      ]
+    };
+
+    function makeSvgDataUrl(title, category) {
+      const palette = {
+        "Electronics & Gadgets": ["#E7EEF8", "#1E3A8A"],
+        "Gaming Gear": ["#F1ECE6", "#9A3412"],
+        "Minimalist Luxury": ["#F3EFEA", "#57534E"]
+      }[category] || ["#F3EFEA", "#18181B"];
+      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="${palette[0]}"/>
+        <circle cx="300" cy="195" r="92" fill="#FFFFFF" stroke="${palette[1]}" stroke-width="3"/>
+        <text x="300" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="${palette[1]}">TechHub</text>
+        <text x="300" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="600" fill="#18181B">${safeTitle}</text>
+        <text x="300" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#6B655D">${category}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const PRODUCTS = Object.entries(CATALOG_SPECS).flatMap(([category, names], cIdx) =>
+      names.map((name, idx) => {
+        const price = Number((49 + ((cIdx * 53 + idx * 29) % 440) + 0.99).toFixed(2));
+        const rating = (4.4 + ((idx + cIdx) % 6) * 0.1).toFixed(1);
+        const stock = 8 + ((idx * 7 + cIdx * 5) % 35);
+        return {
+          id: `${category.slice(0, 2).toUpperCase()}-${idx + 1}`,
+          name, category, price, rating, stock,
+          image: makeSvgDataUrl(name, category),
+          summary: `${name} crafted for ${category.toLowerCase()} setups — ${stock} in stock, ★ ${rating}.`
+        };
+      })
+    );
+
+    let activeCategory = "All", searchQuery = "", cart = [], modalProductId = null;
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = PRODUCTS.filter(p =>
+        (activeCategory === "All" || p.category === activeCategory) &&
+        (!q || `${p.name} ${p.category} ${p.price}`.toLowerCase().includes(q))
+      );
+      document.getElementById("catalogStats").textContent = `Showing ${list.length} of ${PRODUCTS.length} items`;
+      document.getElementById("productGrid").innerHTML = list.map(p => `
+        <article class="card">
+          <div class="thumb-wrap" onclick="openModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="tag">${p.category}</div>
+              <h3 onclick="openModal('${p.id}')">${p.name}</h3>
+              <p>${p.summary}</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">$${p.price.toFixed(2)}</span>
+              <button class="btn primary" onclick="addToCart('${p.id}')">Add</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      modalProductId = id;
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalDesc").textContent = p.summary;
+      document.getElementById("modalPrice").textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById("quickModal").classList.remove("hidden");
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total.toFixed(2);
+      const rem = Math.max(0, 200 - total);
+      document.getElementById("shippingText").textContent =
+        rem === 0 ? "Complimentary shipping unlocked." : `Add $${rem.toFixed(2)} for complimentary shipping`;
+      document.getElementById("shippingFill").style.width = `${Math.min(100, (total / 200) * 100)}%`;
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(i => `<div class="msg"><strong>${i.name}</strong> × ${i.qty} — $${(i.price * i.qty).toFixed(2)}</div>`).join("")
+        : `<div class="msg">Your bag is empty.</div>`;
+    }
+
+    const GENERAL_KNOWLEDGE = [
+      { keys: ["oled", "ips"], reply: "OLED turns off individual pixels for true blacks and instant response times, while IPS offers high brightness and lower burn-in risk for static UI work." },
+      { keys: ["gan", "charger"], reply: "Gallium Nitride (GaN) chargers handle higher voltage with less heat than silicon, enabling compact multi-port USB-C PD adapters." },
+      { keys: ["docker", "jenkins", "ci/cd", "terraform", "ansible"], reply: "Typical CI/CD flow: GitHub commit → Jenkins builds Docker image → Terraform provisions cloud infra → Ansible deploys containers." },
+      { keys: ["polling", "dpi"], reply: "DPI measures cursor sensitivity; polling rate (e.g., 1000Hz–8000Hz) controls how often the mouse reports position to the host." }
+    ];
+
+    function askAssistant(prompt) {
+      const q = prompt.toLowerCase();
+      const kb = GENERAL_KNOWLEDGE.find(entry => entry.keys.some(k => q.includes(k)));
+      if (kb && !q.includes("under") && !q.includes("cheapest") && !q.includes("show")) return kb.reply;
+
+      if (q.includes("how many") || q.includes("total") || q.includes("count")) {
+        return `TechHub has ${PRODUCTS.length} items (24 per category across Electronics & Gadgets, Gaming Gear, and Minimalist Luxury).`;
+      }
+
+      let pool = [...PRODUCTS];
+      if (q.includes("gaming")) pool = pool.filter(p => p.category === "Gaming Gear");
+      else if (q.includes("luxury") || q.includes("minimal")) pool = pool.filter(p => p.category === "Minimalist Luxury");
+      else if (q.includes("gadget") || q.includes("electronic")) pool = pool.filter(p => p.category === "Electronics & Gadgets");
+
+      const under = q.match(/(?:under|below|max)\s*\$?\s*(\d+(?:\.\d+)?)/);
+      if (under) pool = pool.filter(p => p.price <= Number(under[1]));
+      if (q.includes("cheapest") || q.includes("lowest")) pool.sort((a, b) => a.price - b.price);
+
+      if (!pool.length) return "No items matched that filter. Try another budget or ask a general question.";
+      return "Top matches:\n" + pool.slice(0, 4).map(p => `• ${p.name} — $${p.price.toFixed(2)}`).join("\n");
+    }
+
+    function sendAi(text) {
+      const log = document.getElementById("aiMessages");
+      const ans = askAssistant(text).replace(/\n/g, "<br>");
+      log.innerHTML += `<div class="msg user">${text}</div><div class="msg bot">${ans}</div>`;
+      log.scrollTop = log.scrollHeight;
+      document.getElementById("aiDrawer").classList.remove("hidden");
+    }
+
+    document.getElementById("categoryFilters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderProducts();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProducts(); });
+    document.getElementById("cartBtn").onclick = () => document.getElementById("cartDrawer").classList.toggle("hidden");
+    document.getElementById("closeCart").onclick = () => document.getElementById("cartDrawer").classList.add("hidden");
+    document.getElementById("aiToggleBtn").onclick = () => document.getElementById("aiDrawer").classList.toggle("hidden");
+    document.getElementById("closeAi").onclick = () => document.getElementById("aiDrawer").classList.add("hidden");
+    document.getElementById("closeModal").onclick = () => document.getElementById("quickModal").classList.add("hidden");
+    document.getElementById("modalAddBtn").onclick = () => { if (modalProductId) addToCart(modalProductId); document.getElementById("quickModal").classList.add("hidden"); };
+    document.getElementById("checkoutBtn").onclick = () => { alert("Demo checkout complete."); cart = []; renderCart(); };
+    document.getElementById("aiForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      if (input.value.trim()) { sendAi(input.value.trim()); input.value = ""; }
+    });
+    document.getElementById("quickAiBtn").addEventListener("click", () => {
+      const input = document.getElementById("quickAiInput");
+      if (input.value.trim()) { sendAi(input.value.trim()); input.value = ""; }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
