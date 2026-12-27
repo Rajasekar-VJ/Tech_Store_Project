@@ -1,0 +1,13 @@
+.git
+.github
+.terraform
+*.tfstate
+*.tfstate.*
+ansible
+*.pem
+*.zip
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
