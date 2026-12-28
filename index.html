@@ -58,9 +58,50 @@ code{display:block;background:#05060f;border:1px dashed var(--a);border-radius:8
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ok);color:#04130d;font-weight:700;padding:10px 18px;border-radius:99px;z-index:20}
 footer{border-top:1px solid var(--line);padding:24px 4vw 90px;color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
+
+/* ---------- premium theme ---------- */
+body{background:#05060f}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(700px 500px at 15% 10%,rgba(91,33,182,.45),transparent 65%),radial-gradient(700px 500px at 90% 30%,rgba(8,145,178,.35),transparent 65%),radial-gradient(600px 500px at 50% 100%,rgba(190,24,93,.25),transparent 65%),#05060f}
+header{background:rgba(8,10,24,.7);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.logo{font-size:26px;letter-spacing:1px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;min-height:430px;padding:40px;overflow:hidden;position:relative;background:linear-gradient(120deg,rgba(17,20,48,.85),rgba(45,20,80,.6));box-shadow:0 0 60px rgba(168,85,247,.18) inset}
+.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.02;text-transform:uppercase;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,#22d3ee,#a855f7,#f472b6,#22d3ee);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.kicker{display:inline-block;border:1px solid var(--a);color:var(--a);border-radius:99px;padding:4px 12px;font-size:12px;letter-spacing:2px;margin-bottom:14px}
+.stats{display:flex;gap:28px;margin-top:26px}.stats b{display:block;font-size:28px}.stats span{color:var(--muted);font-size:13px}
+.stage{position:relative;height:350px;perspective:900px}
+.float{position:absolute;width:190px;height:260px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px rgba(0,0,0,.6);cursor:pointer;animation:bob 6s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:60px;transform:rotate(-10deg)}
+.float:nth-child(2){left:32%;top:20px;z-index:2;animation-delay:-2s}
+.float:nth-child(3){left:60%;top:70px;transform:rotate(10deg);animation-delay:-4s}
+@keyframes bob{50%{translate:0 -16px}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:0 0 26px;padding:11px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 40s linear infinite;color:var(--muted);letter-spacing:3px;font-size:13px;text-transform:uppercase}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2.title{font-size:24px;margin:26px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{height:130px;border-radius:16px;overflow:hidden;position:relative;padding:0;transition:.2s}
+.tile b{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:13px}
+.tile:hover{transform:translateY(-4px) scale(1.02)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:rgba(18,22,48,.72);border-radius:18px;transform-style:preserve-3d;animation:rise .45s both}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.card:hover{box-shadow:0 18px 45px rgba(34,211,238,.28);border-color:var(--a)}
+.art{display:block;padding:0;height:auto;aspect-ratio:4/3;overflow:hidden;text-shadow:none}
+.art.game{aspect-ratio:3/4}
+.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .art svg,.card:hover .art img{transform:scale(1.07)}
+.off{z-index:1;font-weight:700}
+.name{font-weight:700;line-height:1.3;min-height:2.6em}
+.mid .art{max-width:300px;margin:0 auto;border-radius:14px;cursor:default}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:24px}.stage{height:290px}.float{width:130px;height:180px}.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.stats{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="demo">Student project demo: no real products, game codes or payments. Use test contact details only.</div>
 <header>
   <div class="logo">⚡ TechHub</div>
@@ -70,14 +111,23 @@ footer{border-top:1px solid var(--line);padding:24px 4vw 90px;color:var(--muted)
 </header>
 <main>
   <section class="hero">
-    <h1>Level up your setup</h1>
-    <p>150 AAA game titles as demo digital codes, plus 150 gadgets and gaming accessories.</p>
-    <div class="row">
-      <button class="primary" data-go="game">Browse games</button>
-      <button data-go="gear">Shop gear</button>
-      <button id="heroAi">🤖 Ask the assistant</button>
+    <div>
+      <span class="kicker">NEXT-GEN DEMO STORE</span>
+      <h1>Play bigger.<br><span>Build smarter.</span></h1>
+      <p>150 blockbuster game titles as demo codes and 150 pieces of high-tech gear.</p>
+      <div class="row">
+        <button class="primary" data-go="game">Browse games</button>
+        <button data-go="gear">Shop gear</button>
+        <button id="heroAi">🤖 Ask the assistant</button>
+      </div>
+      <div class="stats"><div><b>150</b><span>Game titles</span></div><div><b>150</b><span>Gadgets</span></div><div><b>12</b><span>Categories</span></div></div>
     </div>
+    <div class="stage" id="stage"></div>
   </section>
+  <div class="marquee" aria-hidden="true"><div id="ticker"></div></div>
+  <h2 class="title">Shop by category</h2>
+  <div class="tiles" id="tiles"></div>
+  <h2 class="title">Explore the store</h2>
   <div class="row" id="tabs">
     <button class="tab on" data-kind="all">All</button>
     <button class="tab" data-kind="game">🎮 Game codes</button>
@@ -133,8 +183,172 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 let all = [], byId = {}, kind = 'all', category = '', shown = 24;
 let cart = load('th_cart', {}), wish = load('th_wish', []), drawerMode = 'cart';
 
-function hue(name){ let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
-const art = p => `background:linear-gradient(135deg,hsl(${hue(p.name)} 70% 34%),hsl(${(hue(p.name)+70)%360} 75% 14%))`;
+// ---------- original cover artwork, drawn as SVG ----------
+// To use your own picture (only one you are allowed to use), add: 'G001':'https://...'
+const MY_IMAGES = {};
+
+const ICONS = {
+  mouse:'<rect x="32" y="16" width="36" height="66" rx="18"/><path d="M50 16V42M32 44H68"/><rect x="46" y="24" width="8" height="12" rx="4"/>',
+  keyboard:'<rect x="8" y="30" width="84" height="40" rx="6"/><path d="M17 41h4M29 41h4M41 41h4M53 41h4M65 41h4M77 41h6M17 51h6M31 51h4M43 51h4M55 51h4M67 51h16M24 61h52"/>',
+  headset:'<path d="M20 58V48a30 30 0 0 1 60 0v10"/><rect x="14" y="54" width="18" height="28" rx="7"/><rect x="68" y="54" width="18" height="28" rx="7"/><path d="M77 82c0 8-12 10-22 9"/>',
+  earbuds:'<circle cx="32" cy="36" r="15"/><path d="M38 49v30"/><circle cx="70" cy="36" r="15"/><path d="M64 49v30"/>',
+  speaker:'<rect x="24" y="10" width="52" height="80" rx="9"/><circle cx="50" cy="62" r="17"/><circle cx="50" cy="62" r="5"/><circle cx="50" cy="28" r="8"/>',
+  soundbar:'<rect x="6" y="40" width="88" height="22" rx="11"/><circle cx="22" cy="51" r="5"/><circle cx="78" cy="51" r="5"/><path d="M36 51h28M22 72h56"/>',
+  mic:'<rect x="36" y="10" width="28" height="48" rx="14"/><path d="M24 44a26 26 0 0 0 52 0M50 70v18M34 88h32M40 24h20M40 34h20"/>',
+  monitor:'<rect x="10" y="18" width="80" height="50" rx="5"/><path d="M50 68v14M30 84h40M20 56l18-18 12 12 14-18 16 16"/>',
+  laptop:'<rect x="20" y="24" width="60" height="42" rx="4"/><path d="M8 74h84l-8 8H16zM42 45h16"/>',
+  watch:'<rect x="30" y="30" width="40" height="40" rx="11"/><path d="M38 30l3-20h18l3 20M38 70l3 20h18l3-20M50 40v11l8 5"/>',
+  camera:'<rect x="10" y="30" width="80" height="50" rx="8"/><path d="M32 30l6-10h24l6 10"/><circle cx="50" cy="55" r="17"/><circle cx="50" cy="55" r="7"/><path d="M76 40h6"/>',
+  drive:'<rect x="20" y="22" width="60" height="56" rx="8"/><path d="M20 60h60M30 69h4M42 69h4M34 34h32M34 44h20"/>',
+  chip:'<rect x="28" y="28" width="44" height="44" rx="5"/><rect x="40" y="40" width="20" height="20"/><path d="M36 28V14M50 28V14M64 28V14M36 72v14M50 72v14M64 72v14M28 36H14M28 50H14M28 64H14M72 36h14M72 50h14M72 64h14"/>',
+  battery:'<rect x="22" y="20" width="56" height="70" rx="10"/><path d="M40 20v-8h20v8M55 34L40 58h12l-7 20 18-28H51z"/>',
+  cable:'<rect x="14" y="10" width="22" height="24" rx="4"/><path d="M25 34v24a14 14 0 0 0 28 0V42a11 11 0 0 1 22 0v26"/><rect x="64" y="68" width="22" height="22" rx="4"/>',
+  dock:'<rect x="10" y="38" width="80" height="28" rx="7"/><path d="M20 52h8M36 52h8M52 52h8M70 52h10M50 38V18"/>',
+  lamp:'<path d="M24 88h40M44 88V52L66 26"/><path d="M56 16l28 20-12 12-26-20z"/><path d="M62 52l-6 14M74 52v16"/>',
+  bulb:'<path d="M36 62c-20-18-10-48 14-48s34 30 14 48v10H36zM38 82h24M43 90h14M43 46l7 10 7-10"/>',
+  gamepad:'<path d="M28 30h44c18 0 28 46 14 50-9 2-14-16-24-16H38c-10 0-15 18-24 16C0 76 10 30 28 30z"/><path d="M28 40v16M20 48h16"/><circle cx="68" cy="43" r="4"/><circle cx="76" cy="52" r="4"/>',
+  wheel:'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="11"/><path d="M13 45h26M61 45h26M50 61v27"/>',
+  joystick:'<path d="M20 78h60l6 12H14z"/><path d="M45 78l2-30h6l2 30"/><rect x="38" y="12" width="24" height="38" rx="11"/><circle cx="50" cy="25" r="4"/>',
+  chair:'<rect x="34" y="8" width="32" height="50" rx="12"/><path d="M26 44v22h48V44M50 66v16M30 90l20-8 20 8M42 22h16"/>',
+  router:'<rect x="12" y="56" width="76" height="26" rx="7"/><path d="M24 56L16 20M76 56l8-36M26 69h4M38 69h4M50 69h4M36 40a20 20 0 0 1 28 0M43 48a10 10 0 0 1 14 0"/>',
+  lock:'<rect x="24" y="44" width="52" height="44" rx="8"/><path d="M34 44V30a16 16 0 0 1 32 0v14M50 60v14"/><circle cx="50" cy="60" r="5"/>',
+  sensor:'<circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="6"/><path d="M22 26a38 38 0 0 0 0 48M78 26a38 38 0 0 1 0 48M12 18a52 52 0 0 0 0 64M88 18a52 52 0 0 1 0 64"/>',
+  vacuum:'<ellipse cx="50" cy="56" rx="40" ry="26"/><ellipse cx="50" cy="48" rx="16" ry="9"/><path d="M22 70l-10 12M78 70l10 12M44 48h12"/>',
+  fan:'<circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="8"/><path d="M50 42c-4-20 18-28 20-14s-12 18-20 18M57 54c20 4 18 28 4 26s-12-16-12-22M43 54c-16 14-34-2-22-12s18 2 22 6"/>',
+  kettle:'<path d="M28 34h38l8 52H20zM66 40c22-2 20 30 6 32M30 34c2-14 30-14 34 0M28 44L12 34"/>',
+  plug:'<rect x="24" y="34" width="52" height="34" rx="9"/><path d="M38 34V14M62 34V14M50 68v10c0 12 18 14 26 8"/>',
+  phone:'<rect x="30" y="8" width="40" height="84" rx="9"/><path d="M43 16h14M44 82h12M40 36h20M40 48h20M40 60h12"/>',
+  book:'<path d="M50 24c-12-10-28-10-40-6v62c12-4 28-4 40 6 12-10 28-10 40-6V18c-12-4-28-4-40 6zM50 24v62"/>',
+  drone:'<rect x="36" y="42" width="28" height="18" rx="6"/><path d="M38 44L20 30M62 44l18-14M38 58L22 72M62 58l16 14M6 30h28M66 30h28M10 72h24M66 72h24"/><circle cx="50" cy="51" r="4"/>',
+  bag:'<rect x="20" y="30" width="60" height="60" rx="14"/><path d="M36 30c0-26 28-26 28 0M32 56h36v22H32z"/>',
+  wallet:'<rect x="12" y="24" width="76" height="56" rx="9"/><path d="M88 42H62a10 10 0 0 0 0 20h26M22 24l44-12 6 12"/><circle cx="66" cy="52" r="3"/>',
+  glasses:'<circle cx="28" cy="56" r="18"/><circle cx="72" cy="56" r="18"/><path d="M46 52q4-7 8 0M10 52l6-22M90 52l-6-22"/>',
+  bottle:'<rect x="30" y="36" width="40" height="54" rx="10"/><path d="M42 36V22h16v14M38 12h24v10H38zM30 56h40"/>',
+  mug:'<path d="M22 40h46v34a16 16 0 0 1-16 16H38a16 16 0 0 1-16-16zM68 48c22 0 18 30 0 28M34 30c-8-10 8-12 0-22M52 30c-8-10 8-12 0-22"/>',
+  printer:'<path d="M28 34V12h44v22M28 72H14V34h72v38H72"/><rect x="28" y="58" width="44" height="30"/><path d="M36 68h28M36 78h20"/>',
+  tray:'<path d="M12 56h76l-8 22H20z"/><rect x="26" y="34" width="20" height="22" rx="4"/><circle cx="66" cy="46" r="10"/>',
+  board:'<rect x="10" y="30" width="68" height="44" rx="9"/><path d="M78 44h14v16H78"/><circle cx="84" cy="52" r="2"/><path d="M20 44c16-6 34 6 48 0M20 60c16-6 34 6 48 0"/>',
+  incense:'<path d="M24 76h52l-6 14H30zM50 76V46M50 40c-14-10 14-18 0-32"/>',
+  bowl:'<path d="M14 52h72c-4 24-18 36-36 36S18 76 14 52z"/><circle cx="38" cy="42" r="7"/><circle cx="54" cy="36" r="7"/><circle cx="66" cy="44" r="6"/>',
+  box:'<path d="M50 10l38 20v40L50 90 12 70V30zM12 30l38 20 38-20M50 50v40"/>',
+  pen:'<path d="M68 10l22 22-52 52-28 8 8-28zM58 20l22 22M18 64l18 18"/>',
+  shirt:'<path d="M34 14L10 30l10 18 10-5v45h40V43l10 5 10-18-24-16c-6 14-26 14-32 0z"/>'
+};
+// first match wins
+const RULES = [
+  [/air quality/,'sensor'],
+  [/printer/,'printer'],[/tray|drawer|desk block|wrist rest/,'tray'],[/board/,'board'],[/incense/,'incense'],[/feeder/,'bowl'],
+  [/mouse pad|desk mat|keycap|switch pack|numpad|keypad|keyboard/,'keyboard'],[/bungee|mouse|trackball/,'mouse'],
+  [/earbud|iem/,'earbuds'],[/headphone|headset/,'headset'],[/soundbar/,'soundbar'],[/\bmic\b|recorder|\blav|speakerphone/,'mic'],
+  [/speaker|subwoofer|music player|turntable|monitor pair/,'speaker'],[/\bamp\b|interface|preamp|receiver/,'dock'],
+  [/monitor light|lamp|light bar|led strip/,'lamp'],[/bulb/,'bulb'],[/monitor|display|projector/,'monitor'],
+  [/wheel/,'wheel'],[/flight stick/,'joystick'],[/controller|thumb grip|console/,'gamepad'],[/chair|foot rest/,'chair'],
+  [/security camera|webcam|doorbell|camera/,'camera'],[/watch/,'watch'],[/robot vacuum/,'vacuum'],[/cooler|cooling|purifier|humidifier/,'fan'],
+  [/kettle/,'kettle'],[/pour-over|coffee|tamper/,'mug'],[/door lock|privacy/,'lock'],[/wi-fi|router|mesh|ethernet/,'router'],
+  [/sensor|detector|alarm|thermostat|remote|tracker|timer|curtain|distance/,'sensor'],
+  [/nvme ssd|32gb|ddr5|pcie|thermal/,'chip'],[/ssd|flash drive|card reader|enclosure|capture|kvm/,'drive'],
+  [/power bank|charger|ups|solar|battery/,'battery'],[/plug|surge/,'plug'],[/cable/,'cable'],[/dock|hub|deck|arm|stand/,'dock'],
+  [/laptop/,'laptop'],[/e-ink|e-reader|notepad|tablet|phone/,'phone'],[/bookend|folio/,'book'],[/drone/,'drone'],
+  [/backpack|bag|sleeve/,'bag'],[/wallet|cardholder|jewelry/,'wallet'],[/glasses/,'glasses'],[/parfum|decanter|diffuser|cleaning/,'bottle'],
+  [/pen\b|shoe horn/,'pen'],[/cardigan|robe|slippers|throw/,'shirt']
+];
+const iconFor = name => (RULES.find(r => r[0].test(name.toLowerCase())) || [0,'box'])[1];
+
+function hue(text){ let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; }
+let svgId = 0;   // unique gradient ids for every drawing
+function random(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+function wrap(text, size){
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last && (last + ' ' + word).length > size) lines.push(word);
+    else lines[lines.length - 1] = last ? last + ' ' + word : word;
+  }
+  return lines;
+}
+
+function scene(category, r, h, title){
+  const glow = `hsl(${(h+40)%360} 100% 65%)`, dark = `hsl(${(h+220)%360} 45% 7%)`;
+  const ridge = (y, amp, fill) => { let d = `M0 400V${y}`; for (let x = 0; x <= 300; x += 30) d += `L${x} ${y - r()*amp}`; return `<path d="${d}V400Z" fill="${fill}"/>`; };
+  const stars = Array.from({length:35}, () => `<circle cx="${r()*300}" cy="${r()*230}" r="${r()*1.6}" fill="#fff" opacity="${.3+r()*.7}"/>`).join('');
+  const hero = `<g fill="${dark}"><circle cx="150" cy="212" r="11"/><path d="M139 224h22l12 56-13 3-4-22 3 49h-11l-5-30-6 30h-11l4-49-7 22-12-4z"/></g>`;
+  if (category === 'Shooter') return stars + ridge(300, 60, `hsl(${h} 50% 18%)`) + ridge(345, 40, dark) + hero +
+    `<g fill="none" stroke="${glow}" stroke-width="2.5"><circle cx="150" cy="140" r="70"/><circle cx="150" cy="140" r="46" opacity=".5"/><path d="M150 52v46M150 182v46M62 140h46M192 140h46"/></g>`;
+  if (category === 'Sports and Racing' && !/F1 |Forza|Gran Turismo|Need for Speed|Mario Kart|Crew|DiRT|WRC|MotoGP/.test(title)) return stars +
+    `<g fill="${glow}"><circle cx="45" cy="55" r="16"/><circle cx="255" cy="55" r="16"/></g><path d="M45 60L10 290h120zM255 60l35 230H170z" fill="#fff" opacity=".10"/>` +
+    `<ellipse cx="150" cy="315" rx="180" ry="85" fill="hsl(130 60% 22%)" stroke="#fff" stroke-width="3"/><ellipse cx="150" cy="315" rx="55" ry="24" fill="none" stroke="#fff" stroke-width="2"/><path d="M150 232v165" stroke="#fff" stroke-width="2"/>` +
+    `<g fill="none" stroke="${glow}" stroke-width="5"><path d="M110 95h80v30a40 40 0 0 1-80 0zM110 105H88q0 34 28 34M190 105h22q0 34-28 34M150 165v28M122 200h56"/></g>`;
+  if (category === 'Sports and Racing') return `<circle cx="150" cy="170" r="75" fill="${glow}" opacity=".85"/>` + ridge(220, 25, dark) +
+    `<path d="M0 400L130 218h40L300 400Z" fill="#14151f"/><path d="M150 225v25M150 268v38M150 332v55" stroke="#fff" stroke-width="5"/><path d="M0 400L130 218M300 400L170 218" stroke="${glow}" stroke-width="4"/>` +
+    `<path d="M95 320q12-38 55-38t55 38l14 10v30H81v-30z" fill="${dark}" stroke="${glow}" stroke-width="3"/><path d="M95 344h25M180 344h25" stroke="#ff4d6d" stroke-width="8"/>`;
+  if (category === 'RPG') return stars + `<circle cx="215" cy="85" r="38" fill="#fff" opacity=".85"/>` + ridge(285, 110, `hsl(${h} 40% 22%)`) +
+    `<path d="M55 310V190l14-22 14 22v45h20v-70l20-35 20 35v70h20v-45l14-22 14 22v120z" fill="${dark}"/><path d="M118 185h10v22h-10zM166 210h8v16h-8z" fill="${glow}"/>` + ridge(350, 35, dark);
+  if (category === 'Horror and Fighting') return `<circle cx="150" cy="135" r="85" fill="${glow}" opacity=".9"/><circle cx="150" cy="135" r="110" fill="${glow}" opacity=".18"/>` +
+    ridge(300, 40, dark) + `<g stroke="${dark}" stroke-width="7" fill="none"><path d="M35 340V150m0 60l-30-40m30 10l32-42M265 340V170m0 55l30-38m-30 8l-34-40"/></g>` + hero;
+  if (category === 'Strategy and Sim') { let hex = ''; for (let i = 0; i < 24; i++) { const x = 30+(i%6)*48+(Math.floor(i/6)%2)*24, y = 225+Math.floor(i/6)*42;
+      hex += `<path d="M${x} ${y-26}l22 13v26l-22 13-22-13v-26z" fill="hsl(${(h+i*7)%360} 55% ${14+r()*24}%)" stroke="${glow}" stroke-opacity=".6"/>`; }
+    return stars + `<circle cx="150" cy="115" r="62" fill="hsl(${h} 70% 45%)"/><ellipse cx="150" cy="115" rx="105" ry="24" fill="none" stroke="${glow}" stroke-width="4" transform="rotate(-18 150 115)"/>` + hex; }
+  return stars + `<circle cx="150" cy="190" r="100" fill="${glow}" opacity=".75"/>` + ridge(290, 120, `hsl(${h} 45% 24%)`) + ridge(330, 70, `hsl(${h} 50% 14%)`) +
+    `<path d="M80 400l20-90 45-28h20l40 30 30 88z" fill="${dark}"/><g transform="translate(0 -2)">${hero}</g><path d="M166 262l48-58" stroke="#fff" stroke-width="4"/>`;
+}
+
+function cover(p){
+  if (MY_IMAGES[p.id]) return `<img src="${esc(MY_IMAGES[p.id])}" alt="${esc(p.name)}" loading="lazy">`;
+  const h = hue(p.name) % 360, id = 'c' + (++svgId), r = random(hue(p.name + p.id) + 1);
+  if (p.kind === 'game') {
+    const lines = wrap(p.name.toUpperCase(), 17), size = lines.length > 3 ? 19 : 23;
+    return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.name)} cover">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 70% 12%)"/><stop offset=".65" stop-color="hsl(${(h+70)%360} 75% 38%)"/><stop offset="1" stop-color="#05060f"/></linearGradient></defs>
+      <rect width="300" height="400" fill="url(#${id})"/>${scene(p.category, r, h, p.name)}
+      <rect y="${378-lines.length*26}" width="300" height="${22+lines.length*26}" fill="#05060f" opacity=".72"/>
+      ${lines.map((t,i) => `<text x="150" y="${388-(lines.length-i)*26+12}" text-anchor="middle" fill="#fff" font-family="Impact,Arial Black,sans-serif" font-size="${size}" letter-spacing="1">${esc(t)}</text>`).join('')}
+      <rect x="8" y="8" width="284" height="384" rx="10" fill="none" stroke="#fff" stroke-opacity=".25"/></svg>`;
+  }
+  const accent = `hsl(${h} 95% 66%)`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.name)}">
+    <defs><radialGradient id="${id}" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="hsl(${h} 65% 30%)"/><stop offset="1" stop-color="#070914"/></radialGradient></defs>
+    <rect width="400" height="300" fill="url(#${id})"/>
+    <path d="M0 235h400M0 255h400M0 280h400M200 215L20 300M200 215L380 300M200 215L120 300M200 215l80 85" stroke="${accent}" stroke-opacity=".22" fill="none"/>
+    <circle cx="200" cy="135" r="105" fill="none" stroke="${accent}" stroke-opacity=".35" stroke-dasharray="3 9"/>
+    <ellipse cx="200" cy="245" rx="95" ry="13" fill="${accent}" opacity=".25"/>
+    <g transform="translate(108 43) scale(1.85)" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="${accent}" fill-opacity=".14" stroke="${accent}" stroke-width="7" stroke-opacity=".3">${ICONS[iconFor(p.name)]}</g>
+      <g fill="none" stroke="#fff" stroke-width="2.4">${ICONS[iconFor(p.name)]}</g></g>
+    <text x="200" y="285" text-anchor="middle" fill="#fff" fill-opacity=".75" font-family="system-ui,sans-serif" font-size="13" letter-spacing="3">TECHHUB ${esc(p.category.toUpperCase())}</text></svg>`;
+}
+const coverBox = (p, extra='') => `<div class="art ${p.kind}" data-view="${p.id}">${extra}${cover(p)}</div>`;
+
+// ---------- showcase, category tiles and background ----------
+function showcase(){
+  const picks = ['Elden Ring','God of War Ragnarok','Cyberpunk 2077'].map(n => all.find(p => p.name === n)).filter(Boolean);
+  $('#stage').innerHTML = picks.map(p => `<div class="float" data-view="${p.id}">${cover(p)}</div>`).join('');
+  const cats = [...new Map(all.map(p => [p.category, p])).values()];
+  $('#tiles').innerHTML = cats.map(p => `<button class="tile art" data-tile="${p.id}">${cover(p)}<b>${esc(p.category)}</b></button>`).join('');
+  const line = 'Blockbuster games ◆ High-tech gear ◆ Demo codes ◆ Smart assistant ◆ Free demo shipping above ₹5,000 ◆ ';
+  $('#ticker').textContent = line.repeat(8);
+}
+
+function background(){
+  const c = $('#fx'), g = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+  resize(); addEventListener('resize', resize);
+  const dots = Array.from({length:70}, () => ({x:Math.random(), y:Math.random(), vx:(Math.random()-.5)*.0006, vy:(Math.random()-.5)*.0006}));
+  (function frame(){
+    g.clearRect(0, 0, c.width, c.height);
+    dots.forEach((d, i) => {
+      d.x = (d.x + d.vx + 1) % 1; d.y = (d.y + d.vy + 1) % 1;
+      const x = d.x*c.width, y = d.y*c.height;
+      g.fillStyle = 'rgba(120,220,255,.7)'; g.fillRect(x, y, 2, 2);
+      for (const o of dots.slice(i+1)) {
+        const gap = Math.hypot(x - o.x*c.width, y - o.y*c.height);
+        if (gap < 130) { g.strokeStyle = `rgba(140,120,255,${(1-gap/130)*.25})`; g.beginPath(); g.moveTo(x, y); g.lineTo(o.x*c.width, o.y*c.height); g.stroke(); }
+      }
+    });
+    if (!still) requestAnimationFrame(frame);
+  })();
+}
 const priceHtml = p => `<div class="price"><b>${money(p.final)}</b>${p.discount ? `<s>${money(p.price)}</s>` : ''}</div>`;
 
 function filtered(){
@@ -152,9 +366,10 @@ function render(){
   $('#count').textContent = list.length ? `${list.length} items` : 'No items match. Try another search or filter.';
   $('#grid').innerHTML = list.slice(0, shown).map(p => `
     <article class="card">
-      <div class="art" style="${art(p)}" data-view="${p.id}">${p.discount ? `<span class="off">-${p.discount}%</span>` : ''}${esc(p.name)}</div>
+      ${coverBox(p, p.discount ? `<span class="off">-${p.discount}%</span>` : '')}
       <div class="info">
         <div class="head"><small>${esc(p.category)}</small><button data-wish="${p.id}" aria-label="Wishlist">${wish.includes(p.id) ? '♥' : '♡'}</button></div>
+        <div class="name">${esc(p.name)}</div>
         ${priceHtml(p)}
         <button class="primary" data-add="${p.id}">Add to cart</button>
       </div>
@@ -211,7 +426,7 @@ function openModal(title, html){
 
 function viewProduct(id){
   const p = byId[id];
-  openModal(p.name, `<div class="art" style="${art(p)};border-radius:14px">${esc(p.name)}</div>
+  openModal(p.name, `${coverBox(p)}
     <p class="muted">${esc(p.category)} · ${p.kind === 'game' ? 'Demo digital code, shown after checkout' : 'Demo physical item'}</p>
     ${priceHtml(p)}<p><button class="primary" data-add="${p.id}">Add to cart</button></p>`);
 }
@@ -271,7 +486,7 @@ function openChat(){
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-wish],[data-view],[data-qty],[data-cat],[data-kind],[data-go],[data-close],.shade,#checkout');
+  const t = e.target.closest('[data-add],[data-wish],[data-view],[data-qty],[data-cat],[data-kind],[data-tile],[data-go],[data-close],.shade,#checkout');
   if (!t) return;
   if (t.classList.contains('shade')) { if (e.target === t) t.hidden = true; return; }
   const d = t.dataset;
@@ -280,6 +495,7 @@ document.addEventListener('click', e => {
   else if (d.view) viewProduct(d.view);
   else if (d.qty) { cart[d.qty] = Math.min(10, cart[d.qty] + +d.step); if (cart[d.qty] <= 0) delete cart[d.qty]; counts(); drawDrawer(); }
   else if (d.cat !== undefined) { category = d.cat; shown = 24; renderChips(); render(); }
+  else if (d.tile) { const p = byId[d.tile]; setKind(p.kind); category = p.category; renderChips(); render(); $('#tabs').scrollIntoView({behavior:'smooth'}); }
   else if (d.kind) setKind(d.kind);
   else if (d.go) { setKind(d.go); $('#tabs').scrollIntoView({behavior:'smooth'}); }
   else if (d.close !== undefined) t.closest('.shade').hidden = true;
@@ -306,11 +522,12 @@ $('#chatBtn').onclick = () => $('#chat').hidden ? openChat() : $('#chat').hidden
 $('#heroAi').onclick = openChat;
 $('#chatClose').onclick = () => $('#chat').hidden = true;
 
+background();
 fetch('/api/products').then(r => r.json()).then(items => {
   all = items; byId = Object.fromEntries(items.map(p => [p.id, p]));
   cart = Object.fromEntries(Object.entries(cart).filter(([id]) => byId[id]));
   wish = wish.filter(id => byId[id]);
-  counts(); renderChips(); render();
+  counts(); showcase(); renderChips(); render();
 }).catch(() => $('#count').textContent = 'Could not load products. Refresh the page.');
 </script>
 </body>
