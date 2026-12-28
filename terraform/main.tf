@@ -42,7 +42,7 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_security_group" "techhub_sg" {
-  name        = "techhub-us-east-1-sg"
+  name        = "techhub-app-sg-v2"
   description = "Allow SSH and TechHub Flask port 5000"
 
   ingress {
