@@ -1,396 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechHub — Electronics, Gaming Gear & Minimalist Luxury</title>
-  <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-2: #F3EFEA;
-      --text: #18181B;
-      --muted: #6B655D;
-      --accent: #B45309;
-      --cta: #111827;
-      --border: #E5DFD7;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-      padding: 14px 24px;
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px; }
-    .filters, .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .chip, .btn, input {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 13px;
-      font-size: 0.9rem;
-    }
-    .chip.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; cursor: pointer; }
-    .btn { cursor: pointer; }
-    .btn.primary { background: var(--cta); border-color: var(--cta); color: #FFFFFF; }
-    .chip { cursor: pointer; }
-
-    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
-    .hero {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px;
-      padding: 26px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .hero h1 { margin: 0 0 6px; font-size: 2rem; font-weight: 700; }
-    .hero p { margin: 0; color: var(--muted); max-width: 720px; }
-    .stats {
-      font-size: 0.9rem; color: var(--muted);
-      background: var(--surface-2); padding: 10px 14px; border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .ai-bar { display: flex; gap: 10px; margin: 18px 0 22px; }
-    .ai-bar input { flex: 1; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .thumb-wrap {
-      aspect-ratio: 4 / 3;
-      background: var(--surface-2);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
-    .tag { font-size: 0.72rem; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
-    .card h3 { margin: 4px 0; font-size: 1rem; cursor: pointer; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-    .price { font-size: 1.05rem; font-weight: 700; }
-
-    .drawer {
-      position: fixed; top: 0; right: 0; width: 390px; max-width: 100vw; height: 100vh;
-      background: var(--surface); border-left: 1px solid var(--border); z-index: 40;
-      display: flex; flex-direction: column; padding: 18px; gap: 12px;
-    }
-    .hidden { display: none; }
-    .drawer-head, .drawer-foot { display: flex; justify-content: space-between; align-items: center; }
-    .drawer-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg {
-      padding: 11px 13px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      font-size: 0.9rem; line-height: 1.45;
-    }
-    .msg.user { background: #FFFBEB; border-color: #F59E0B; }
-    .ai-form { display: flex; gap: 8px; }
-    .ai-form input { flex: 1; }
-
-    .progress-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; }
-    .progress-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(24, 24, 27, 0.55);
-      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
-    }
-    .modal-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      max-width: 520px; width: 100%; overflow: hidden;
-    }
-    .modal-card img { width: 100%; height: 240px; object-fit: cover; background: var(--surface-2); }
-    .modal-content { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechHub — Demo Store for Games and Gear</title>
+<style>
+:root{--bg:#070914;--panel:#10142a;--line:#252b4d;--text:#e9ecff;--muted:#98a0c8;--a:#22d3ee;--b:#a855f7;--ok:#34d399}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 10% -10%,#1d1b52 0,transparent 60%),radial-gradient(800px 500px at 100% 0,#0b3b52 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px}
+button:hover{border-color:var(--a)}
+button.primary{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#05060f;font-weight:700}
+input,select{background:#0b0f22;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--a)}
+.demo{background:#3b2a05;color:#fde68a;text-align:center;padding:7px 12px;font-size:13px}
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 4vw;background:rgba(7,9,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#search{flex:1;min-width:180px}
+.badge{background:var(--a);color:#05060f;border-radius:99px;padding:0 7px;font-size:12px;font-weight:800;margin-left:4px}
+main{padding:0 4vw 60px}
+.hero{margin:22px 0;padding:34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(34,211,238,.13),rgba(168,85,247,.18))}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,44px)}
+.hero p{margin:0 0 18px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border-radius:99px;font-size:13px}
+.chip.on,.tab.on{border-color:var(--a);background:#10324a}
+.tools{margin:12px 0;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-4px);border-color:var(--b);box-shadow:0 10px 30px rgba(168,85,247,.2)}
+.art{height:130px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;font-size:17px;position:relative;cursor:pointer;text-shadow:0 2px 8px #000}
+.off{position:absolute;top:8px;left:8px;background:#e11d48;border-radius:6px;font-size:11px;padding:2px 6px}
+.info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info small,.muted{color:var(--muted)}
+.price b{font-size:18px}.price s{color:var(--muted);font-size:13px;margin-left:6px}
+.info button{margin-top:auto}
+#more{display:block;margin:22px auto}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10;display:flex;justify-content:flex-end}
+.shade.mid{justify-content:center;align-items:center;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);width:min(420px,100%);height:100%;overflow:auto;padding:20px}
+.mid .panel{height:auto;max-height:92vh;border-radius:18px;width:min(480px,100%)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+.line button{padding:2px 10px}
+form.stack{display:grid;gap:10px;margin-top:14px}
+.err{color:#fb7185;min-height:1em;margin:0}
+code{display:block;background:#05060f;border:1px dashed var(--a);border-radius:8px;padding:7px;margin-top:6px}
+.phone{margin-top:14px;border:2px solid var(--line);border-radius:22px;padding:14px;background:#05060f}
+.bubble{background:#1c2344;border-radius:14px;padding:10px 12px;font-size:14px}
+#chatBtn{position:fixed;right:18px;bottom:18px;z-index:8;border-radius:99px;padding:14px 20px}
+#chat{position:fixed;right:18px;bottom:82px;width:min(370px,calc(100vw - 36px));height:min(480px,70vh);background:var(--panel);border:1px solid var(--b);border-radius:18px;z-index:9;display:flex;flex-direction:column;padding:12px}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.me{align-self:flex-end;background:#10324a}
+.pick{display:flex;justify-content:space-between;gap:8px;margin-top:6px;align-items:center}
+.pick button{padding:2px 8px;font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ok);color:#04130d;font-weight:700;padding:10px 18px;border-radius:99px;z-index:20}
+footer{border-top:1px solid var(--line);padding:24px 4vw 90px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">TechHub</div>
-    <nav class="filters" id="categoryFilters">
-      <button class="chip active" data-category="All">All</button>
-      <button class="chip" data-category="Electronics & Gadgets">Electronics &amp; Gadgets</button>
-      <button class="chip" data-category="Gaming Gear">Gaming Gear</button>
-      <button class="chip" data-category="Minimalist Luxury">Minimalist Luxury</button>
-    </nav>
-    <div class="actions">
-      <input id="searchInput" type="search" placeholder="Search 72 products..." />
-      <button id="cartBtn" class="btn">Bag (<span id="cartCount">0</span>)</button>
-      <button id="aiToggleBtn" class="btn primary">AI Concierge</button>
+<div class="demo">Student project demo: no real products, game codes or payments. Use test contact details only.</div>
+<header>
+  <div class="logo">⚡ TechHub</div>
+  <input id="search" type="search" placeholder="Search 300 games and gadgets..." aria-label="Search">
+  <button id="wishBtn">♡ Wishlist <span class="badge" id="wishCount">0</span></button>
+  <button id="cartBtn">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+</header>
+<main>
+  <section class="hero">
+    <h1>Level up your setup</h1>
+    <p>150 AAA game titles as demo digital codes, plus 150 gadgets and gaming accessories.</p>
+    <div class="row">
+      <button class="primary" data-go="game">Browse games</button>
+      <button data-go="gear">Shop gear</button>
+      <button id="heroAi">🤖 Ask the assistant</button>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div>
-        <h1>TechHub Editorial Store</h1>
-        <p>72 curated pieces across Electronics &amp; Gadgets, Gaming Gear, and Minimalist Luxury — paired with an AI concierge for catalog lookups and general knowledge.</p>
-      </div>
-      <div class="stats" id="catalogStats">Loading catalog...</div>
-    </section>
-
-    <section class="ai-bar">
-      <input id="quickAiInput" type="text" placeholder='Ask AI anything: "items under $150", "what is GaN", "explain Docker CI/CD"' />
-      <button id="quickAiBtn" class="btn primary">Ask</button>
-    </section>
-
-    <section id="productGrid" class="grid"></section>
-  </main>
-
-  <aside id="cartDrawer" class="drawer hidden">
-    <div class="drawer-head">
-      <h2>Shopping Bag</h2>
-      <button id="closeCart" class="btn">✕</button>
-    </div>
-    <div class="progress-box">
-      <div id="shippingText">Add $200.00 for complimentary shipping</div>
-      <div class="progress-bar"><div id="shippingFill" class="progress-fill"></div></div>
-    </div>
-    <div id="cartItems" class="drawer-body"></div>
-    <div class="drawer-foot">
-      <strong>Subtotal: $<span id="cartTotal">0.00</span></strong>
-      <button id="checkoutBtn" class="btn primary">Checkout</button>
-    </div>
-  </aside>
-
-  <aside id="aiDrawer" class="drawer hidden">
-    <div class="drawer-head">
-      <h2>TechHub AI Concierge</h2>
-      <button id="closeAi" class="btn">✕</button>
-    </div>
-    <div id="aiMessages" class="drawer-body">
-      <div class="msg bot">Ask me about our 72 products, budgets, or general topics like OLED vs IPS, GaN chargers, polling rates, or Jenkins/Docker workflows.</div>
-    </div>
-    <form id="aiForm" class="ai-form">
-      <input id="aiInput" type="text" placeholder="Ask anything..." required />
-      <button class="btn primary" type="submit">Send</button>
-    </form>
-  </aside>
-
-  <div id="quickModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <img id="modalImg" alt="" />
-      <div class="modal-content">
-        <div class="tag" id="modalCat"></div>
-        <h2 id="modalTitle" style="margin:0;"></h2>
-        <p id="modalDesc" style="margin:0;color:var(--muted);"></p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong id="modalPrice" style="font-size:1.2rem;"></strong>
-          <div style="display:flex;gap:8px;">
-            <button id="closeModal" class="btn">Close</button>
-            <button id="modalAddBtn" class="btn primary">Add to Bag</button>
-          </div>
-        </div>
-      </div>
+  </section>
+  <div class="row" id="tabs">
+    <button class="tab on" data-kind="all">All</button>
+    <button class="tab" data-kind="game">🎮 Game codes</button>
+    <button class="tab" data-kind="gear">🖥️ Gear</button>
+  </div>
+  <div class="row tools">
+    <div class="row" id="chips"></div>
+    <div class="row">
+      <select id="max" aria-label="Price limit"><option value="0">Any price</option><option value="1500">Under ₹1,500</option><option value="3000">Under ₹3,000</option><option value="7000">Under ₹7,000</option></select>
+      <select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="deal">Biggest discount</option><option value="name">Name A–Z</option></select>
     </div>
   </div>
+  <p class="muted" id="count">Loading...</p>
+  <div class="grid" id="grid"></div>
+  <button id="more" hidden>Load more</button>
+</main>
+<footer>
+  <h3>Get demo deal alerts</h3>
+  <form class="row" id="subForm">
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="mobile" type="tel" placeholder="Mobile number" required>
+    <button class="primary">Subscribe</button>
+  </form>
+  <p id="subMsg"></p>
+  <p>Game names belong to their owners. This project is not affiliated with or endorsed by any publisher.</p>
+</footer>
 
-  <script>
-    const CATALOG_SPECS = {
-      "Electronics & Gadgets": [
-        "GaN 140W Charger", "MagSafe Qi2 Power Bank", "ANC Studio Headphones", "E-Ink Smart Slate",
-        "Thunderbolt 4 Dock", "40Gbps NVMe Enclosure", "CRI 97 Desk Lamp", "16-in OLED Monitor",
-        "Air Quality Monitor", "CNC Magnetic Stand", "Multipoint ANC Buds", "UWB Item Tracker",
-        "Balanced DAC/Amp", "Wi-Fi 6 Travel Router", "Smart Surge Strip", "4K HDR Webcam",
-        "Dual UHS-II Reader", "Mini Sine UPS", "Room Climate Puck", "Cable Vault Kit",
-        "Dual-Mic Recorder", "28W Solar Panel", "USB4 Optical Cable", "Smart Desk Hub"
-      ],
-      "Gaming Gear": [
-        "8K Hall-Effect Mouse", "75% Gasket Keyboard", "Planar Wireless Headset", "Glass Esports Pad",
-        "Rapid-Trigger Keypad", "Pro Paddle Controller", "Monitor Light Bar", "Aviator Coil Cable",
-        "Direct-Drive Wheel", "Weighted Mouse Bungee", "XLR Broadcast Mic", "4K60 Capture Card",
-        "Gel Wrist Rest", "PBT Artisan Keycaps", "Magnetic Dock", "FPS Grip Caps",
-        "Low-Profile Boom Arm", "Audio Mixer Deck", "Sealed Cooling Pad", "Hard Travel Case",
-        "240Hz OLED Monitor", "Silent Tactile Pack", "Trigger Stop Mod", "Deskmat XL Pro"
-      ],
-      "Minimalist Luxury": [
-        "Titanium Field Watch", "Saddle Leather Folio", "Machined Brass Pen", "Cashmere Throw",
-        "Ceramic Pour-Over Set", "RFID Cardholder", "Travertine Tray", "Quartz Desk Block",
-        "Merino Cardigan", "Crystal Decanter", "Leather Desk Mat", "Anodized Bookends",
-        "Clay Incense Burner", "Waxed Weekender Bag", "Walnut Tamper 58mm", "Linen Lounge Robe",
-        "Stone Diffuser", "Zeiss Sunglasses", "Forged Shoe Horn", "Walnut Board",
-        "Suede Jewelry Roll", "Cedar Eau de Parfum", "Brass Key Valet", "Wool Slippers"
-      ]
-    };
+<div class="shade" id="drawer" hidden><div class="panel">
+  <div class="head"><h2 id="drawerTitle">Cart</h2><button data-close>✕</button></div>
+  <div id="drawerBody"></div>
+</div></div>
 
-    function makeSvgDataUrl(title, category) {
-      const palette = {
-        "Electronics & Gadgets": ["#E7EEF8", "#1E3A8A"],
-        "Gaming Gear": ["#F1ECE6", "#9A3412"],
-        "Minimalist Luxury": ["#F3EFEA", "#57534E"]
-      }[category] || ["#F3EFEA", "#18181B"];
-      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
-        <rect width="600" height="450" fill="${palette[0]}"/>
-        <circle cx="300" cy="195" r="92" fill="#FFFFFF" stroke="${palette[1]}" stroke-width="3"/>
-        <text x="300" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="${palette[1]}">TechHub</text>
-        <text x="300" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="600" fill="#18181B">${safeTitle}</text>
-        <text x="300" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#6B655D">${category}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+<div class="shade mid" id="modal" hidden><div class="panel">
+  <div class="head"><h2 id="modalTitle"></h2><button data-close>✕</button></div>
+  <div id="modalBody"></div>
+</div></div>
 
-    const PRODUCTS = Object.entries(CATALOG_SPECS).flatMap(([category, names], cIdx) =>
-      names.map((name, idx) => {
-        const price = Number((49 + ((cIdx * 53 + idx * 29) % 440) + 0.99).toFixed(2));
-        const rating = (4.4 + ((idx + cIdx) % 6) * 0.1).toFixed(1);
-        const stock = 8 + ((idx * 7 + cIdx * 5) % 35);
-        return {
-          id: `${category.slice(0, 2).toUpperCase()}-${idx + 1}`,
-          name, category, price, rating, stock,
-          image: makeSvgDataUrl(name, category),
-          summary: `${name} crafted for ${category.toLowerCase()} setups — ${stock} in stock, ★ ${rating}.`
-        };
-      })
-    );
+<button id="chatBtn" class="primary">🤖 Assistant</button>
+<div id="chat" hidden>
+  <div class="head"><b>TechHub Assistant</b><button id="chatClose">✕</button></div>
+  <div id="log"></div>
+  <form class="row" id="chatForm"><input id="chatInput" style="flex:1" placeholder="e.g. rpg games under 2000" maxlength="200" autocomplete="off"><button class="primary">Send</button></form>
+</div>
+<div id="toast" hidden></div>
 
-    let activeCategory = "All", searchQuery = "", cart = [], modalProductId = null;
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '₹' + n.toLocaleString('en-IN');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    function renderProducts() {
-      const q = searchQuery.trim().toLowerCase();
-      const list = PRODUCTS.filter(p =>
-        (activeCategory === "All" || p.category === activeCategory) &&
-        (!q || `${p.name} ${p.category} ${p.price}`.toLowerCase().includes(q))
-      );
-      document.getElementById("catalogStats").textContent = `Showing ${list.length} of ${PRODUCTS.length} items`;
-      document.getElementById("productGrid").innerHTML = list.map(p => `
-        <article class="card">
-          <div class="thumb-wrap" onclick="openModal('${p.id}')">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="tag">${p.category}</div>
-              <h3 onclick="openModal('${p.id}')">${p.name}</h3>
-              <p>${p.summary}</p>
-            </div>
-            <div class="card-foot">
-              <span class="price">$${p.price.toFixed(2)}</span>
-              <button class="btn primary" onclick="addToCart('${p.id}')">Add</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
+let all = [], byId = {}, kind = 'all', category = '', shown = 24;
+let cart = load('th_cart', {}), wish = load('th_wish', []), drawerMode = 'cart';
 
-    function openModal(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      modalProductId = id;
-      document.getElementById("modalImg").src = p.image;
-      document.getElementById("modalCat").textContent = p.category;
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalDesc").textContent = p.summary;
-      document.getElementById("modalPrice").textContent = `$${p.price.toFixed(2)}`;
-      document.getElementById("quickModal").classList.remove("hidden");
-    }
+function hue(name){ let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+const art = p => `background:linear-gradient(135deg,hsl(${hue(p.name)} 70% 34%),hsl(${(hue(p.name)+70)%360} 75% 14%))`;
+const priceHtml = p => `<div class="price"><b>${money(p.final)}</b>${p.discount ? `<s>${money(p.price)}</s>` : ''}</div>`;
 
-    function addToCart(id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (!item) return;
-      const found = cart.find(c => c.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      renderCart();
-    }
+function filtered(){
+  const terms = $('#search').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const max = +$('#max').value, sort = $('#sort').value;
+  const list = all.filter(p => (kind === 'all' || p.kind === kind) && (!category || p.category === category)
+    && (!max || p.final <= max) && terms.every(t => (p.name + ' ' + p.category).toLowerCase().includes(t)));
+  const by = {featured:(a,b)=>a.featured-b.featured, low:(a,b)=>a.final-b.final, high:(a,b)=>b.final-a.final,
+              deal:(a,b)=>b.discount-a.discount, name:(a,b)=>a.name.localeCompare(b.name)};
+  return list.sort(by[sort]);
+}
 
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = total.toFixed(2);
-      const rem = Math.max(0, 200 - total);
-      document.getElementById("shippingText").textContent =
-        rem === 0 ? "Complimentary shipping unlocked." : `Add $${rem.toFixed(2)} for complimentary shipping`;
-      document.getElementById("shippingFill").style.width = `${Math.min(100, (total / 200) * 100)}%`;
-      document.getElementById("cartItems").innerHTML = cart.length
-        ? cart.map(i => `<div class="msg"><strong>${i.name}</strong> × ${i.qty} — $${(i.price * i.qty).toFixed(2)}</div>`).join("")
-        : `<div class="msg">Your bag is empty.</div>`;
-    }
+function render(){
+  const list = filtered();
+  $('#count').textContent = list.length ? `${list.length} items` : 'No items match. Try another search or filter.';
+  $('#grid').innerHTML = list.slice(0, shown).map(p => `
+    <article class="card">
+      <div class="art" style="${art(p)}" data-view="${p.id}">${p.discount ? `<span class="off">-${p.discount}%</span>` : ''}${esc(p.name)}</div>
+      <div class="info">
+        <div class="head"><small>${esc(p.category)}</small><button data-wish="${p.id}" aria-label="Wishlist">${wish.includes(p.id) ? '♥' : '♡'}</button></div>
+        ${priceHtml(p)}
+        <button class="primary" data-add="${p.id}">Add to cart</button>
+      </div>
+    </article>`).join('');
+  $('#more').hidden = list.length <= shown;
+}
 
-    const GENERAL_KNOWLEDGE = [
-      { keys: ["oled", "ips"], reply: "OLED turns off individual pixels for true blacks and instant response times, while IPS offers high brightness and lower burn-in risk for static UI work." },
-      { keys: ["gan", "charger"], reply: "Gallium Nitride (GaN) chargers handle higher voltage with less heat than silicon, enabling compact multi-port USB-C PD adapters." },
-      { keys: ["docker", "jenkins", "ci/cd", "terraform", "ansible"], reply: "Typical CI/CD flow: GitHub commit → Jenkins builds Docker image → Terraform provisions cloud infra → Ansible deploys containers." },
-      { keys: ["polling", "dpi"], reply: "DPI measures cursor sensitivity; polling rate (e.g., 1000Hz–8000Hz) controls how often the mouse reports position to the host." }
-    ];
+function renderChips(){
+  const cats = [...new Set(all.filter(p => kind === 'all' || p.kind === kind).map(p => p.category))];
+  $('#chips').innerHTML = ['', ...cats].map(c => `<button class="chip ${c === category ? 'on' : ''}" data-cat="${esc(c)}">${esc(c || 'Every category')}</button>`).join('');
+}
 
-    function askAssistant(prompt) {
-      const q = prompt.toLowerCase();
-      const kb = GENERAL_KNOWLEDGE.find(entry => entry.keys.some(k => q.includes(k)));
-      if (kb && !q.includes("under") && !q.includes("cheapest") && !q.includes("show")) return kb.reply;
+function setKind(k){
+  kind = k; category = ''; shown = 24;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.kind === k));
+  renderChips(); render();
+}
 
-      if (q.includes("how many") || q.includes("total") || q.includes("count")) {
-        return `TechHub has ${PRODUCTS.length} items (24 per category across Electronics & Gadgets, Gaming Gear, and Minimalist Luxury).`;
-      }
+function toast(text){
+  const t = $('#toast'); t.textContent = text; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.hidden = true, 1800);
+}
 
-      let pool = [...PRODUCTS];
-      if (q.includes("gaming")) pool = pool.filter(p => p.category === "Gaming Gear");
-      else if (q.includes("luxury") || q.includes("minimal")) pool = pool.filter(p => p.category === "Minimalist Luxury");
-      else if (q.includes("gadget") || q.includes("electronic")) pool = pool.filter(p => p.category === "Electronics & Gadgets");
+function counts(){
+  $('#cartCount').textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+  $('#wishCount').textContent = wish.length;
+  save('th_cart', cart); save('th_wish', wish);
+}
 
-      const under = q.match(/(?:under|below|max)\s*\$?\s*(\d+(?:\.\d+)?)/);
-      if (under) pool = pool.filter(p => p.price <= Number(under[1]));
-      if (q.includes("cheapest") || q.includes("lowest")) pool.sort((a, b) => a.price - b.price);
+function add(id){
+  cart[id] = Math.min(10, (cart[id] || 0) + 1);
+  counts(); toast('Added to cart');
+}
 
-      if (!pool.length) return "No items matched that filter. Try another budget or ask a general question.";
-      return "Top matches:\n" + pool.slice(0, 4).map(p => `• ${p.name} — $${p.price.toFixed(2)}`).join("\n");
-    }
+function drawDrawer(){
+  const wishing = drawerMode === 'wish';
+  $('#drawerTitle').textContent = wishing ? 'Wishlist' : 'Your cart';
+  const ids = wishing ? wish : Object.keys(cart);
+  if (!ids.length) { $('#drawerBody').innerHTML = '<p class="muted">Nothing here yet.</p>'; return; }
+  let total = 0, gear = false;
+  const rows = ids.map(id => {
+    const p = byId[id], qty = cart[id] || 0;
+    if (wishing) return `<div class="line"><span>${esc(p.name)}<br><small class="muted">${money(p.final)}</small></span><span class="row"><button data-add="${id}">Add</button><button data-wish="${id}">✕</button></span></div>`;
+    total += p.final * qty; if (p.kind === 'gear') gear = true;
+    return `<div class="line"><span>${esc(p.name)}<br><small class="muted">${money(p.final)} × ${qty}</small></span><span class="row"><button data-qty="${id}" data-step="-1">−</button><button data-qty="${id}" data-step="1">+</button></span></div>`;
+  }).join('');
+  const ship = gear && total < 5000 ? 99 : 0;
+  $('#drawerBody').innerHTML = rows + (wishing ? '' : `<p>Shipping: ${money(ship)}</p><h3>Total: ${money(total + ship)}</h3><button class="primary" id="checkout">Checkout</button>`);
+}
 
-    function sendAi(text) {
-      const log = document.getElementById("aiMessages");
-      const ans = askAssistant(text).replace(/\n/g, "<br>");
-      log.innerHTML += `<div class="msg user">${text}</div><div class="msg bot">${ans}</div>`;
-      log.scrollTop = log.scrollHeight;
-      document.getElementById("aiDrawer").classList.remove("hidden");
-    }
+function openModal(title, html){
+  $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; $('#modal').hidden = false;
+}
 
-    document.getElementById("categoryFilters").addEventListener("click", e => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      activeCategory = btn.dataset.category;
-      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
-      renderProducts();
-    });
-    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProducts(); });
-    document.getElementById("cartBtn").onclick = () => document.getElementById("cartDrawer").classList.toggle("hidden");
-    document.getElementById("closeCart").onclick = () => document.getElementById("cartDrawer").classList.add("hidden");
-    document.getElementById("aiToggleBtn").onclick = () => document.getElementById("aiDrawer").classList.toggle("hidden");
-    document.getElementById("closeAi").onclick = () => document.getElementById("aiDrawer").classList.add("hidden");
-    document.getElementById("closeModal").onclick = () => document.getElementById("quickModal").classList.add("hidden");
-    document.getElementById("modalAddBtn").onclick = () => { if (modalProductId) addToCart(modalProductId); document.getElementById("quickModal").classList.add("hidden"); };
-    document.getElementById("checkoutBtn").onclick = () => { alert("Demo checkout complete."); cart = []; renderCart(); };
-    document.getElementById("aiForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const input = document.getElementById("aiInput");
-      if (input.value.trim()) { sendAi(input.value.trim()); input.value = ""; }
-    });
-    document.getElementById("quickAiBtn").addEventListener("click", () => {
-      const input = document.getElementById("quickAiInput");
-      if (input.value.trim()) { sendAi(input.value.trim()); input.value = ""; }
-    });
+function viewProduct(id){
+  const p = byId[id];
+  openModal(p.name, `<div class="art" style="${art(p)};border-radius:14px">${esc(p.name)}</div>
+    <p class="muted">${esc(p.category)} · ${p.kind === 'game' ? 'Demo digital code, shown after checkout' : 'Demo physical item'}</p>
+    ${priceHtml(p)}<p><button class="primary" data-add="${p.id}">Add to cart</button></p>`);
+}
 
-    renderProducts();
-    renderCart();
-  </script>
+function checkoutForm(){
+  $('#drawer').hidden = true;
+  openModal('Checkout', `<p class="muted">No payment needed. Use test details.</p>
+    <form class="stack" id="orderForm">
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="mobile" type="tel" placeholder="Mobile number" required>
+      <p class="err" id="orderErr"></p>
+      <button class="primary">Place demo order</button>
+    </form>`);
+}
+
+async function post(url, data){
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+  return out;
+}
+
+const mailNote = s => ({sent:'✅ Email sent. Check your inbox or spam folder.', simulated:'ℹ️ Email simulated (email sending is not set up).',
+  limited:'⚠️ Email limit reached. Try again later.', failed:'⚠️ Email could not be sent.'}[s]);
+const phone = (mobile, text) => `<div class="phone"><small class="muted">Simulated SMS to ${esc(mobile)}</small><div class="bubble">${esc(text)}</div></div>`;
+
+async function placeOrder(form){
+  const button = form.querySelector('button'); button.disabled = true;
+  try {
+    const d = await post('/api/checkout', {email:form.email.value, mobile:form.mobile.value,
+      cart:Object.entries(cart).map(([id, qty]) => ({id, qty}))});
+    cart = {}; counts();
+    openModal('Order confirmed 🎉', `<p><b>${esc(d.order_id)}</b> · Total ${money(d.total)}</p>` +
+      d.items.map(i => `<div class="line"><span>${esc(i.name)} × ${i.qty}${i.codes.map(c => `<code>${esc(c)}</code>`).join('')}</span></div>`).join('') +
+      `<p>${mailNote(d.email_status)}</p>${phone(d.mobile, d.sms)}`);
+  } catch (e) { $('#orderErr').textContent = e.message; button.disabled = false; }
+}
+
+function say(html, mine){
+  const div = document.createElement('div');
+  div.className = 'bubble' + (mine ? ' me' : ''); div.innerHTML = html;
+  $('#log').appendChild(div); $('#log').scrollTop = $('#log').scrollHeight;
+}
+
+async function askAi(text){
+  say(esc(text), true);
+  try {
+    const d = await (await fetch('/api/ask?q=' + encodeURIComponent(text))).json();
+    say(esc(d.answer) + d.items.map(p => `<div class="pick"><span>${esc(p.name)} · ${money(p.final)}</span><button data-add="${p.id}">Add</button></div>`).join(''));
+  } catch { say('I could not reach the server.'); }
+}
+
+function openChat(){
+  $('#chat').hidden = false;
+  if (!$('#log').children.length) say('Hi! Ask me for games or gear, for example “horror games under 2000”.');
+  $('#chatInput').focus();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-wish],[data-view],[data-qty],[data-cat],[data-kind],[data-go],[data-close],.shade,#checkout');
+  if (!t) return;
+  if (t.classList.contains('shade')) { if (e.target === t) t.hidden = true; return; }
+  const d = t.dataset;
+  if (d.add) { add(d.add); if (!$('#drawer').hidden) drawDrawer(); }
+  else if (d.wish) { wish = wish.includes(d.wish) ? wish.filter(x => x !== d.wish) : [...wish, d.wish]; counts(); render(); if (!$('#drawer').hidden) drawDrawer(); }
+  else if (d.view) viewProduct(d.view);
+  else if (d.qty) { cart[d.qty] = Math.min(10, cart[d.qty] + +d.step); if (cart[d.qty] <= 0) delete cart[d.qty]; counts(); drawDrawer(); }
+  else if (d.cat !== undefined) { category = d.cat; shown = 24; renderChips(); render(); }
+  else if (d.kind) setKind(d.kind);
+  else if (d.go) { setKind(d.go); $('#tabs').scrollIntoView({behavior:'smooth'}); }
+  else if (d.close !== undefined) t.closest('.shade').hidden = true;
+  else if (t.id === 'checkout') checkoutForm();
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'orderForm') placeOrder(f);
+  if (f.id === 'chatForm') { const q = $('#chatInput').value.trim(); if (q) { $('#chatInput').value = ''; askAi(q); } }
+  if (f.id === 'subForm') {
+    try {
+      const d = await post('/api/subscribe', {email:f.email.value, mobile:f.mobile.value});
+      $('#subMsg').innerHTML = `${mailNote(d.email_status)}${phone(d.mobile, d.sms)}`; f.reset();
+    } catch (err) { $('#subMsg').textContent = err.message; }
+  }
+});
+$('#search').addEventListener('input', () => { shown = 24; render(); });
+$('#max').onchange = $('#sort').onchange = () => { shown = 24; render(); };
+$('#more').onclick = () => { shown += 24; render(); };
+$('#cartBtn').onclick = () => { drawerMode = 'cart'; drawDrawer(); $('#drawer').hidden = false; };
+$('#wishBtn').onclick = () => { drawerMode = 'wish'; drawDrawer(); $('#drawer').hidden = false; };
+$('#chatBtn').onclick = () => $('#chat').hidden ? openChat() : $('#chat').hidden = true;
+$('#heroAi').onclick = openChat;
+$('#chatClose').onclick = () => $('#chat').hidden = true;
+
+fetch('/api/products').then(r => r.json()).then(items => {
+  all = items; byId = Object.fromEntries(items.map(p => [p.id, p]));
+  cart = Object.fromEntries(Object.entries(cart).filter(([id]) => byId[id]));
+  wish = wish.filter(id => byId[id]);
+  counts(); renderChips(); render();
+}).catch(() => $('#count').textContent = 'Could not load products. Refresh the page.');
+</script>
 </body>
 </html>
